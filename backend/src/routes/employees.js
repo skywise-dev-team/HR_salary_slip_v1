@@ -118,6 +118,9 @@ async function computeLoginFields(employeeId, requestedAppAccess, existing) {
 // for regular request use.
 async function deactivateOtherActiveDuplicates(uan, excludeEmployeeId, db = pool, actor = null) {
   if (!uan) return [];
+  // 000000000000 is the placeholder for an employee who has no UAN. It does not
+  // identify a person, so records sharing it are never treated as duplicates.
+  if (/^0+$/.test(String(uan).trim())) return [];
   const [dupes] = await db.query(
     "SELECT id, employee_id, full_name FROM employees WHERE uan = ? AND status = 'ACTIVE' AND id != ?",
     [uan, excludeEmployeeId]

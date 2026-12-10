@@ -70,12 +70,12 @@ function daysInMonth(month, year) {
 function validateSalaryFigures(getValue, periodMonth, periodYear) {
   const num = (name) => Number(getValue(name)) || 0;
 
-  const basic = num('basic');
-  for (const name of ['da', 'hra', 'conveyance_allowance']) {
-    if (num(name) > basic) {
-      return `${name} (${num(name)}) cannot be greater than basic pay (${basic})`;
-    }
-  }
+  // const basic = num('basic');
+  // for (const name of ['da', 'hra', 'conveyance_allowance']) {
+  //   if (num(name) > basic) {
+  //     return `${name} (${num(name)}) cannot be greater than basic pay (${basic})`;
+  //   }
+  // }
 
   const gross = EARNINGS_COLUMNS.reduce((sum, name) => sum + num(name), 0);
   const totalDeduction = DEDUCTION_COLUMNS.reduce((sum, name) => sum + num(name), 0);

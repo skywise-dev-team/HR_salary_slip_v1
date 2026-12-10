@@ -94,10 +94,10 @@ function validatePeriods(b) {
 // whole arrear period (first day of FROM to last day of TO).
 function validateFigures(getValue, fromMonth, fromYear, toMonth, toYear) {
   const num = (name) => Number(getValue(name)) || 0;
-  const basic = num('basic');
-  for (const name of ['da', 'hra', 'conveyance_allowance']) {
-    if (num(name) > basic) return `${name} (${num(name)}) cannot be greater than basic pay (${basic})`;
-  }
+  // const basic = num('basic');
+  // for (const name of ['da', 'hra', 'conveyance_allowance']) {
+  //   if (num(name) > basic) return `${name} (${num(name)}) cannot be greater than basic pay (${basic})`;
+  // }
   const gross = EARNINGS_COLUMNS.reduce((s, n) => s + num(n), 0);
   const totalDeduction = DEDUCTION_COLUMNS.reduce((s, n) => s + num(n), 0);
   if (totalDeduction > gross) {
