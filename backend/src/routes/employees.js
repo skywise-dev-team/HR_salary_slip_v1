@@ -20,12 +20,12 @@ const router = asyncRouter();
 router.use(requireAuth);
 router.use(requireNotPendingPasswordChange);
 
-// UAN is mandatory, and must be exactly 12 digits — not fewer, not more.
-// Enforced here on the server (not just any frontend pattern attribute) so
-// it can't be bypassed by a direct API call or bulk Excel import. Returns
-// an error string, or null when the value is acceptable.
+// UAN is optional. When one is entered it must be exactly 12 digits — not
+// fewer, not more. Enforced here on the server (not just any frontend pattern
+// attribute) so it can't be bypassed by a direct API call or bulk Excel
+// import. Returns an error string, or null when the value is acceptable.
 function validateUan(uan) {
-  if (uan == null || String(uan).trim() === '') return 'UAN is required';
+  if (uan == null || String(uan).trim() === '') return null;
   if (!/^\d{12}$/.test(String(uan).trim())) return 'UAN must be exactly 12 digits';
   return null;
 }
@@ -1211,7 +1211,7 @@ router.post(
     // may be left blank. app_access must always be explicitly YES or NO;
     // salary_slip_access is only required (and validated) when app_access
     // is YES, via the extra row check below.
-    const REQUIRED_COLUMNS = ['employee_id', 'full_name', 'uan', 'establishment_code', 'app_access'];
+    const REQUIRED_COLUMNS = ['employee_id', 'full_name', 'establishment_code', 'app_access'];
     const nullProblems = findNullCellProblems(sheet, colIndex, REQUIRED_COLUMNS, [], (row, ci) => {
       const appAccessIdx = ci('app_access');
       const appAccessRaw = row.getCell(appAccessIdx).value;

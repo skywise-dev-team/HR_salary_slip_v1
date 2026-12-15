@@ -462,8 +462,8 @@ export default function EmployeeMaster() {
                 inputMode="numeric"
                 pattern="\d{12}"
                 maxLength={12}
-                title="UAN must be exactly 12 digits"
-                required
+                // title="UAN must be exactly 12 digits"
+                // required
               />
             </div>
 
